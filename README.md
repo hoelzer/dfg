@@ -89,6 +89,8 @@ docker run --rm -v $PWD:$PWD -w $PWD $DOCKER biber dfg
 
 The template implements some stuff that is not required by the original DFG template (or even needs to be removed when submitting to DFG). This includes a nice title page, as well as sections for a Signature and a List of Attachements. The LaTeX code is still available, just uncomment in the respective `dfg.tex` or `dfg-german.tex`. 
 
+Use `\DFGTipIconfalse` after loading `Header.tex` to hide the light bulb and divider in highlight boxes. The box text uses the full width inside the border. Use `\DFGTipIcontrue` to restore them.
+
 ## ToDo-Notes, reference labels and draft mode
 By default, ToDos and labels are activated (see below) which is considered the _draft_ mode of the template. To turn both of them off (e.g. for the final version) just change `\setboolean{finalcompile}{false}` in dfg.tex to `\setboolean{finalcompile}{true}`.
 

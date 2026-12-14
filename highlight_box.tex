@@ -24,6 +24,7 @@
 \newenvironment{enuma}{\begin{enumerate}[label={\alph{enumi})}, itemsep=-1mm]}{\end{enumerate}}
 \newlength\tipWidth
 \newlength\tipSeparator
+\newlength\tipIconSeparator
 \newlength\tipTextWidth
 \newlength\addedWidth
 \newlength\addedHeight
@@ -39,10 +40,14 @@
 \newsavebox{\lambVBox}
 \newsavebox{\tipBox}
 \newsavebox{\tipVBox}
+\newif\ifDFGTipIcon
+\DFGTipIcontrue
 \newcommand{\myTip}[4][\tipWidth]{%
 \def\alig{#2}%
 \def\aligm{m}%
 \def\aligt{t}%
+\ifDFGTipIcon
+\setlength{\tipIconSeparator}{\tipSeparator}%
 \savebox{\lambBox}{\hbox{\begin{tikzpicture}[inner sep=0,outer sep=0]
 \fill[rounded corners=0.35mm,rotate=-15,gray!90!black] (0.05,-0.15)rectangle(-0.1,-0.02);
 \draw[line width=0.9mm] (0.2,0.01) to[in=330 , out=170] (-0.2,0.11);
@@ -56,11 +61,15 @@
 \draw[line width=0.7mm,\ColorYB](0.25,1.46)--(0.32,1.69) (0.41,1.33)--(.61,1.57) (0.54,1.19)--(.7,1.33) (0.03,1.5)--(-0.0,1.8) (-0.18,1.42)--(-0.3,1.62) (-0.4,1.3)--(-0.58,1.49);
 \draw[line width=0.3mm,\ColorYRB] (-0.3,1.05)to[in=120,out=20](0.5,0.96);
 \end{tikzpicture}}}%
+\else
+\setlength{\tipIconSeparator}{0pt}%
+\savebox{\lambBox}{}%
+\fi
 \savebox\lambVBox{\vbox{\usebox{\lambBox}}}%
 \setlength\tipTextWidth{0 pt}%
 \addtolength\tipTextWidth{#1}%
 \addtolength\tipTextWidth{-\wd\lambBox}%
-\addtolength\tipTextWidth{-\tipSeparator}%
+\addtolength\tipTextWidth{-\tipIconSeparator}%
 \addtolength\tipTextWidth{-\addedWidth}%
 \addtolength\tipTextWidth{-\addedWidth}%
 \savebox{\tipBox}{\hbox{\begin{minipage}[inner sep=0,outer sep=0]{\tipTextWidth}{\noindent\bfseries WP#3 $\vert$} #4\end{minipage}}}%
@@ -76,9 +85,13 @@
 \setlength\lengthC{0.5\ht\tipVBox}%
 \addtolength\lengthC{0.5\dp\tipVBox}%
 \begin{tikzpicture}[inner sep=0, outer sep =0]%
-\node[inner sep=0,outer sep=0] at ({-0.5\wd\lambBox-0.5\tipSeparator},{\ifx\alig\aligm 0\else \ifdim\testL > 0pt \lengthA\else 0\fi\fi}) {\usebox{\lambBox}};
-\node[inner sep=0,outer sep =0] at ({0.5\tipTextWidth+0.5\tipSeparator},{\ifx\alig\aligm 0\else \ifdim\testL > 0pt 0\else \lengthB\fi\fi}) {\usebox{\tipBox}};
+\ifDFGTipIcon
+\node[inner sep=0,outer sep=0] at ({-0.5\wd\lambBox-0.5\tipIconSeparator},{\ifx\alig\aligm 0\else \ifdim\testL > 0pt \lengthA\else 0\fi\fi}) {\usebox{\lambBox}};
+\fi
+\node[inner sep=0,outer sep =0] at ({0.5\tipTextWidth+0.5\tipIconSeparator},{\ifx\alig\aligm 0\else \ifdim\testL > 0pt 0\else \lengthB\fi\fi}) {\usebox{\tipBox}};
+\ifDFGTipIcon
 \draw[\ColorO,line width=0.5mm] (0,\ifdim\testL> 0pt -\ht\tipVBox \else -0.5\ht\lambBox\fi)--(0,\ifdim\testL> 0pt \lengthC \else 0.5\ht\lambBox\fi);
-\draw[\ColorR,line width=0.5mm,rounded corners=1mm] ({-\wd\lambBox-\addedWidth-\tipSeparator/2},{\ifdim\testL >0pt -\ht\tipVBox\else -0.5\ht\lambBox\fi-\addedHeight})rectangle({\addedWidth+\tipSeparator/2+\tipTextWidth},{\ifdim\testL > 0pt  \lengthC\else 0.5\ht\lambBox\fi+\addedHeight});
+\fi
+\draw[\ColorR,line width=0.5mm,rounded corners=1mm] ({-\wd\lambBox-\addedWidth-\tipIconSeparator/2},{\ifdim\testL >0pt -\ht\tipVBox\else -0.5\ht\lambBox\fi-\addedHeight})rectangle({\addedWidth+\tipIconSeparator/2+\tipTextWidth},{\ifdim\testL > 0pt  \lengthC\else 0.5\ht\lambBox\fi+\addedHeight});
 \end{tikzpicture}%
 }
